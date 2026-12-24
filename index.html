@@ -221,11 +221,6 @@ tbody th small{display:block;font:400 .9rem var(--body);color:#453e70}
 tbody td{font:700 1.15rem var(--hand);color:var(--seal)}
 tbody tr:nth-child(even){background:rgba(18,58,150,.07)}
 
-.inside{background:linear-gradient(180deg,#171070,var(--night))}
-.corners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.5rem;margin-top:3rem}
-.corners svg{width:100%;height:auto;border-radius:1.25rem}
-.corners h3{font-size:1.6rem;margin-top:1.25rem}
-.corners p{margin-top:.35rem;color:#cbc6f5}
 
 .visit .wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:3rem}
 .visit .details{flex:1 1 16rem}
@@ -260,7 +255,6 @@ footer .mark{color:#fff}
   .hero{grid-template-columns:1fr;align-content:start;padding-top:10.5rem;gap:3.5rem}
   .stage{justify-self:center}
   nav a.hide-s{display:none}
-  .corners{grid-template-columns:minmax(0,1fr);max-width:28rem;margin-inline:auto}
 }
 @media (max-width:520px){
   form{grid-template-columns:1fr}
@@ -296,7 +290,6 @@ footer .mark{color:#fff}
   <a class="mark" href="#top">TERROIR<span class="cn" lang="zh">米酒</span></a>
   <nav aria-label="Main">
     <a href="#food">Menu</a>
-    <a class="hide-s" href="#inside">Inside</a>
     <a class="hide-s" href="#visit">Visit</a>
     <a class="btn btn-main" href="#book" data-book>Book a table</a>
   </nav>
@@ -472,51 +465,6 @@ footer .mark{color:#fff}
         <thead><tr><th scope="col">Drink</th><th scope="col">Hot</th><th scope="col">Iced</th></tr></thead>
         <tbody id="cups"></tbody>
       </table>
-    </div>
-  </section>
-
-  <section class="inside pad" id="inside" aria-labelledby="h-inside">
-    <div class="wrap">
-      <h2 id="h-inside">Inside Terroir</h2>
-      <p class="lead">Beer-crate tables, posters on the walls, blue light and neon.</p>
-      <div class="corners">
-        <article>
-          <svg viewBox="0 0 320 240" aria-hidden="true">
-            <rect width="320" height="240" fill="#e9e7fb"/><rect y="196" width="320" height="44" fill="#9d98b8"/>
-            <rect x="34" y="96" width="176" height="14" rx="4" fill="#d8b276"/>
-            <g fill="#b3202a"><rect x="50" y="110" width="60" height="42" rx="4"/><rect x="50" y="154" width="60" height="42" rx="4"/><rect x="134" y="110" width="60" height="42" rx="4"/><rect x="134" y="154" width="60" height="42" rx="4"/></g>
-            <g fill="#6d0f18"><rect x="62" y="118" width="36" height="9" rx="4"/><rect x="62" y="162" width="36" height="9" rx="4"/><rect x="146" y="118" width="36" height="9" rx="4"/><rect x="146" y="162" width="36" height="9" rx="4"/></g>
-            <rect x="228" y="150" width="62" height="46" rx="4" fill="#14663a"/><rect x="240" y="158" width="38" height="9" rx="4" fill="#0a3a20"/>
-            <rect x="221" y="132" width="76" height="20" rx="10" fill="#1d2b6b"/>
-            <g fill="#ff9ab4"><circle cx="236" cy="141" r="4"/><circle cx="262" cy="145" r="4"/><circle cx="284" cy="139" r="4"/></g>
-            <g fill="#ffd21f"><circle cx="249" cy="138" r="3"/><circle cx="274" cy="143" r="3"/></g>
-          </svg>
-          <h3>Crate seats</h3>
-          <p>A stacked crate, a floral cushion and a table within reach.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 320 240" aria-hidden="true">
-            <rect width="320" height="240" fill="#2a1fc0"/><rect y="190" width="320" height="50" fill="#c4873a"/>
-            <path d="M96 100c0-76 128-76 128 0" fill="none" stroke="#e4e2ee" stroke-width="6"/>
-            <use href="#bottle" fill="#7a3d0c" transform="translate(126 46) rotate(-15) scale(1.35)"/>
-            <use href="#bottle" fill="#7a3d0c" transform="translate(194 46) rotate(15) scale(1.35)"/>
-            <use href="#bottle" fill="#14773f" transform="translate(160 36) scale(1.35)"/>
-            <path d="M88 98h144l-16 104H104Z" fill="#b9bcca"/><path d="M88 98h144l-2 13H90Z" fill="#eeedf5"/>
-            <path d="M108 118l9 68" stroke="#fff" stroke-width="9" opacity=".5"/>
-          </svg>
-          <h3>By the bucket</h3>
-          <p>Bottles on ice, right there on the table.</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 320 240" aria-hidden="true">
-            <rect width="320" height="240" fill="#c9c5f4"/>
-            <g transform="rotate(-6 96 122)"><rect x="40" y="40" width="112" height="160" fill="#c3143f"/><text x="96" y="108" text-anchor="middle" font-size="44" fill="#fff" style="font-family:var(--cn)">干杯</text><text x="96" y="162" text-anchor="middle" font-size="24" fill="#ffd21f" style="font-family:var(--display)">CHEERS</text><path d="M28 50l30-18M134 210l30-18" stroke="#3caa64" stroke-width="13" opacity=".85"/></g>
-            <g transform="rotate(5 222 120)"><rect x="168" y="42" width="112" height="156" fill="#ffd21f"/><path d="M196 92h50v70c0 8-6 12-12 12h-26c-6 0-12-4-12-12Z" fill="#e08a12"/><path d="M246 108c24 0 24 40 0 40" fill="none" stroke="#7c1f10" stroke-width="7"/><path d="M192 94c-6-22 18-28 26-18 8-14 34-8 30 8 8 4 4 14-4 14h-48c-4 0-6-2-4-4Z" fill="#fff"/><path d="M156 52l30-18M262 208l30-18" stroke="#3caa64" stroke-width="13" opacity=".85"/></g>
-          </svg>
-          <h3>Walls worth reading</h3>
-          <p>Posters in English and Chinese, cheering you on.</p>
-        </article>
-      </div>
     </div>
   </section>
 
