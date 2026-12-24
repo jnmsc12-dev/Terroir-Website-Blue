@@ -157,6 +157,8 @@ section.pad{padding:clamp(4.5rem,9vw,7.5rem) var(--pad)}
 .wrap{max-width:74rem;margin:0 auto}
 .lead{margin-top:.75rem;max-width:34rem;color:#cbc6f5}
 
+#menu .food{padding-top:clamp(7rem,11vw,9rem)}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}
 .food{background:linear-gradient(180deg,#cfcbf8,var(--wall) 30rem);color:var(--ink)}
 .food .lead{color:#453e70}
 .jump{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.75rem}
@@ -284,12 +286,12 @@ footer .mark{color:#fff}
 </style>
 </head>
 <body>
-<a class="skip" href="#food">Skip to the menu</a>
+<a class="skip" href="#menu">Skip to the menu</a>
 
 <header>
   <a class="mark" href="#top">TERROIR<span class="cn" lang="zh">米酒</span></a>
   <nav aria-label="Main">
-    <a href="#food">Menu</a>
+    <a href="#menu">Menu</a>
     <a class="hide-s" href="#visit">Visit</a>
     <a class="btn btn-main" href="#book" data-book>Book a table</a>
   </nav>
@@ -313,7 +315,7 @@ footer .mark{color:#fff}
       <p class="where in" style="--d:1.3s">Café, bar and kitchen at 98A Jalan Midah 1, Taman Midah, Cheras.</p>
       <div class="cta in" style="--d:1.4s">
         <a class="btn btn-blue" href="#book" data-book>Book a table</a>
-        <a class="btn btn-soft" href="#food">See the menu</a>
+        <a class="btn btn-soft" href="#menu">See the menu</a>
       </div>
     </div>
 
@@ -410,6 +412,7 @@ footer .mark{color:#fff}
     </div>
   </section>
 
+  <div id="menu">
   <section class="food pad" id="food" aria-labelledby="h-food">
     <div class="wrap">
       <h2 id="h-food">The menu</h2>
@@ -467,6 +470,8 @@ footer .mark{color:#fff}
       </table>
     </div>
   </section>
+
+  </div>
 
   <section class="visit pad" id="visit" aria-labelledby="h-visit">
     <div class="wrap">
@@ -605,9 +610,29 @@ const PHOTOS = {"fish": {"w": 600, "h": 451, "src": "data:image/webp;base64,UklG
     window.open(`https://wa.me/${number}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });
 
-  const header = $("header");
-  const onScroll = () => header.classList.toggle("solid", scrollY > 20);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const header = $("header"), menuPage = $("#menu"), homeParts = [$(".hero"), $("#visit")];
+  const menuLink = $('nav a[href="#menu"]'), homeTitle = document.title;
+  const onScroll = () => header.classList.toggle("solid", scrollY > 20 || !menuPage.hidden);
+  let shown = "";
+  const route = () => {
+    const id = location.hash.slice(1), target = id && document.getElementById(id);
+    const page = target && menuPage.contains(target) ? "menu" : "home";
+    const changed = page !== shown;
+    shown = page;
+    menuPage.hidden = page !== "menu";
+    homeParts.forEach(part => part.hidden = page === "menu");
+    if (page === "menu") menuLink.setAttribute("aria-current", "page");
+    else menuLink.removeAttribute("aria-current");
+    document.title = page === "menu" ? "Menu | Terroir 米酒" : homeTitle;
+    if (changed) {
+      if (!target || id === "menu" || id === "top") scrollTo({ top: 0, behavior: "instant" });
+      else target.scrollIntoView({ behavior: "instant" });
+    }
+    onScroll();
+  };
+  addEventListener("hashchange", route);
+  addEventListener("scroll", onScroll, { passive: true });
+  route();
 
   const fine = matchMedia("(hover: hover) and (pointer: fine)");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
