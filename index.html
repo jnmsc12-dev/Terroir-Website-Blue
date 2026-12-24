@@ -6,6 +6,7 @@
 <title>Terroir 米酒 | Café, bar and kitchen in Taman Midah, Cheras</title>
 <meta name="description" content="Terroir café, bar and kitchen at 98A Jalan Midah 1, Taman Midah, Cheras. Food, beer, coffee and tea.">
 <meta name="theme-color" content="#1c139a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23123a96'/%3E%3Cpath d='M13 13h38v12H38v27H26V25H13Z' fill='%23ffd21f'/%3E%3C/svg%3E">
 
 <script>
 const SITE = {
@@ -384,8 +385,12 @@ footer .mark{color:#fff}
             <g text-anchor="middle" font-size="10.5" fill="#f4f53c" style="font-family:var(--hand)"><text x="89" y="355">5 for 75++</text><text x="151" y="355">5 for 75++</text><text x="213" y="355">5 for 75++</text></g>
             <g>
               <path d="M424 290c0-58 118-58 118 0" fill="none" stroke="#e4e2ee" stroke-width="5"/>
-              <g fill="#14309a"><rect x="440" y="262" width="30" height="40" rx="4" transform="rotate(-10 455 282)"/><rect x="486" y="256" width="30" height="46" rx="4" transform="rotate(8 501 279)"/></g>
-              <g fill="#e4e2ee"><ellipse cx="452" cy="262" rx="15" ry="5" transform="rotate(-10 455 282)"/><ellipse cx="501" cy="256" rx="15" ry="5" transform="rotate(8 501 279)"/></g>
+              <defs>
+                <g id="bottle"><path d="M-6 4h12v18c0 9 10 10 10 21v45h-32V43c0-11 10-12 10-21Z"/><rect x="-7" y="0" width="14" height="7" rx="2" fill="#ffd21f"/><rect x="-6" y="13" width="12" height="9" fill="#f4efe0"/><path d="M-11 44v14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5"/></g>
+              </defs>
+              <use href="#bottle" fill="#7a3d0c" transform="translate(455 248) rotate(-14)"/>
+              <use href="#bottle" fill="#7a3d0c" transform="translate(511 248) rotate(14)"/>
+              <use href="#bottle" fill="#14773f" transform="translate(483 240)"/>
               <path d="M418 288h130l-14 76h-102Z" fill="#b9bcca"/>
               <path d="M418 288h130l-2 10H420Z" fill="#e4e2ee"/>
               <path d="M436 300l8 58" stroke="#fff" stroke-width="7" opacity=".55"/>
@@ -493,12 +498,14 @@ footer .mark{color:#fff}
           <svg viewBox="0 0 320 240" aria-hidden="true">
             <rect width="320" height="240" fill="#2a1fc0"/><rect y="190" width="320" height="50" fill="#c4873a"/>
             <path d="M96 100c0-76 128-76 128 0" fill="none" stroke="#e4e2ee" stroke-width="6"/>
-            <g fill="#14309a" stroke="#e4e2ee" stroke-width="3"><rect x="112" y="60" width="34" height="56" rx="5" transform="rotate(-14 129 88)"/><rect x="150" y="50" width="34" height="62" rx="5"/><rect x="188" y="62" width="34" height="56" rx="5" transform="rotate(13 205 90)"/></g>
+            <use href="#bottle" fill="#7a3d0c" transform="translate(126 46) rotate(-15) scale(1.35)"/>
+            <use href="#bottle" fill="#7a3d0c" transform="translate(194 46) rotate(15) scale(1.35)"/>
+            <use href="#bottle" fill="#14773f" transform="translate(160 36) scale(1.35)"/>
             <path d="M88 98h144l-16 104H104Z" fill="#b9bcca"/><path d="M88 98h144l-2 13H90Z" fill="#eeedf5"/>
             <path d="M108 118l9 68" stroke="#fff" stroke-width="9" opacity=".5"/>
           </svg>
           <h3>By the bucket</h3>
-          <p>Cans on ice, right there on the table.</p>
+          <p>Bottles on ice, right there on the table.</p>
         </article>
         <article>
           <svg viewBox="0 0 320 240" aria-hidden="true">
